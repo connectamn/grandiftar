@@ -55,4 +55,4 @@ This is a simple Django-based lookup system for **Grand Iftar – MUIS**.
 ### Customisation
 
 - Edit `data.txt` with your real participant data.
-- The UI is built with Bootstrap 5; you can customise the template in `iftar/templates/iftar/lookup.html`.
+- The UI is built with Bootstrap 5; you can customise the template in `iftar/templates/iftar/index.html`.

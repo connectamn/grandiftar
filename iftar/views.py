@@ -108,5 +108,5 @@ def lookup_view(request: HttpRequest) -> HttpResponse:
                 context["participant"] = participant
                 context["token"] = _get_or_create_token(participant.id)
 
-    return render(request, "iftar/lookup.html", context)
+    return render(request, "iftar/index.html", context)
 
