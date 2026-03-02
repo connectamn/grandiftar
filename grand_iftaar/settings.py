@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -7,7 +8,22 @@ SECRET_KEY = "django-insecure-grand-iftaar-placeholder-key"
 
 DEBUG = True
 
-ALLOWED_HOSTS: list[str] = []
+
+ALLOWED_HOSTS = ["*"]
+CORS_ALLOWED_ORIGINS = [
+    "http://127.0.0.1:5500",
+    "http://127.0.0.1:8000",
+    "http://*.127.0.0.1",
+    "http://localhost",
+    "https://*.onrender.com",
+]
+CSRF_TRUSTED_ORIGINS = [
+    "http://127.0.0.1:5500",
+    "http://127.0.0.1:8000",
+    "http://*.127.0.0.1",
+    "http://localhost",
+    "https://*.onrender.com",
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -49,12 +65,30 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "grand_iftaar.wsgi.application"
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+DATABASE_URL = 'postgresql://grandiftar_user:JEhuxIZuNQumrurou9kEfiL40puOLe6t@dpg-d6ii02v5r7bs73fhksag-a.oregon-postgres.render.com/grandiftar'
+
+if DATABASE_URL:
+    try:
+        import dj_database_url  # type: ignore[import-not-found]
+    except ImportError as exc:  # pragma: no cover
+        raise ImportError(
+            "DATABASE_URL is set but 'dj-database-url' is not installed. "
+            "Install it (and a DB driver like 'psycopg[binary]') or unset DATABASE_URL."
+        ) from exc
+
+    DATABASES = {
+        "default": dj_database_url.config(
+            default=DATABASE_URL,
+            conn_max_age=600,
+        )
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {
