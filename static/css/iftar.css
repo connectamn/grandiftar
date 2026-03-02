@@ -1,0 +1,53 @@
+:root {
+  --iftar-bg: radial-gradient(circle at top, #1f3251, #090b20 60%);
+  --iftar-primary: #4f46e5;
+  --iftar-primary-soft: rgba(79, 70, 229, 0.08);
+}
+
+body.bg-gradient {
+  background: var(--iftar-bg);
+  color: #111827;
+}
+
+.bg-deep-indigo {
+  background: linear-gradient(120deg, #4c1d95, #4f46e5, #06b6d4);
+}
+
+.card {
+  backdrop-filter: blur(16px);
+}
+
+.token-box {
+  background: var(--iftar-primary-soft);
+  border: 1px dashed var(--iftar-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100%;
+}
+
+.token-value {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: float-in 550ms ease-out;
+  }
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
